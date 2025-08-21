@@ -1,0 +1,81 @@
+@startuml Sales Dashboard - Arquitectura por Paquetes
+
+skinparam packageStyle rectangle
+
+' === PUBLICO (Front-end) ===
+package "Public" {
+    class index_html << (F,#FFDBAA) >>
+    class style_css  << (F,#E2EEFF) >>
+    class main_js    << (F,#E2FFDB) >>
+    class DashboardView << (F,#B0D6FF) >> {
+        + render(timelineData)
+    }
+    class ChartJS << (L,#FFD6D6) >> {
+        <<Library>>
+    }
+}
+
+package "controllers/" {
+  class SalesController
+}
+
+package "dataAccess/" {
+  class SalesRepository
+}
+
+package "models/" {
+  class Client
+  class Product
+  class Sale
+  enum EnumProductType
+}
+
+package "database/schemas" {
+  class ClientSchema
+  class ProductSchema
+  class SaleSchema
+}
+
+package "reports/" {
+  class TotalSales
+  class SalesByProduct
+  class SalesByClient
+  class SalesByRangeAnalitics
+}
+
+package "dbConexion" {
+  class dbConnect
+}
+
+package "server" {
+  class Server{
+  }
+}
+
+' === RELACIONES ENTRE PAQUETES ===
+index_html --> style_css   : "vincula"
+index_html --> main_js     : "carga script"
+index_html --> ChartJS     : "CDN script src"
+main_js ..> Server : fetch("/api/sales")
+main_js ..> DashboardView : render
+main_js ..> ChartJS : usa para graficar
+
+Server --> SalesController : callBack to SalesController
+Server --> dbConnect : init dbConnect
+
+SalesController --> SalesRepository : obtiene AllData
+SalesController --> TotalSales
+
+SalesRepository --> ClientSchema : obtiene raw data
+SalesRepository --> ProductSchema : obtiene raw data
+SalesRepository --> SaleSchema : obtiene raw data
+
+SalesRepository --> Client : instancia objeto
+SalesRepository --> Product : instancia objeto
+SalesRepository --> Sale : instancia objeto
+
+Product ..> EnumProductType : usa
+Sale --> Product
+Sale --> Client
+
+@enduml

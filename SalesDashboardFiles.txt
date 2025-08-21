@@ -1,0 +1,28 @@
+SalesDashboard/
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── main.js
+├── database/
+│   └── schemas
+│        ├── ClientSchema.js
+│        ├── ProductSchema.js
+│        └── SaleSchema.js
+├── dataAccess/
+│   └── SalesRepository.js
+├── models/
+│   ├── Client.js
+│   ├── Sale.js
+│   ├── Product.js
+│   └── EnumProductType.js
+├── controllers/
+│   └── SalesController.js
+├── reports/
+│   ├── TotalSales.js
+│   ├── SalesByProduct.js
+│   ├── SalesByClient.js
+│   └── SalesByRangeAnalitics.js
+├── server.js
+├── db.js
+├── package.json
+└── node_modules/
